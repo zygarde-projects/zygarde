@@ -3,9 +3,20 @@
 All notable changes to Zygarde will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
-and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+and the Zygarde 4.x series targets Spring Boot 4.x. Check the Java requirement for each release.
 
 ## [Unreleased]
+
+## [4.1.0] - 2026-12-06
+
+### Changed
+
+- Java 25 is required to build and run Zygarde 4.1.0. Applications on Java 24 can continue using Zygarde 4.0.0.
+- Updated to Spring Boot 4.2.0, Spring Cloud 2026.0.0, Kotlin 2.4.21, KSP 2.3.14, and Gradle 9.2.1.
+- A JPA `selectOne` scalar projection can now throw `IncorrectResultSizeDataAccessException` when several rows match,
+  even when they contain the same projected value. Use `distinct()` when those values should count as one result.
+
+## [4.0.0] - 2026-10-08
 
 ### Changed
 - Upgraded the framework, code generators, and samples to Spring Boot 4.0.8, Spring Cloud 2025.1.3, Kotlin 2.2.20, and Java 24.
@@ -190,7 +201,9 @@ Use this template for future releases:
 
 For upgrade instructions and migration guides, see the [documentation](https://zygarde-projects.github.io/zygarde/).
 
-[Unreleased]: https://github.com/zygarde-projects/zygarde/compare/3.2.1...HEAD
+[Unreleased]: https://github.com/zygarde-projects/zygarde/compare/4.1.0...HEAD
+[4.1.0]: https://github.com/zygarde-projects/zygarde/compare/4.0.0...4.1.0
+[4.0.0]: https://github.com/zygarde-projects/zygarde/releases/tag/4.0.0
 [3.2.1]: https://github.com/zygarde-projects/zygarde/compare/3.2.0...3.2.1
 [3.2.0]: https://github.com/zygarde-projects/zygarde/compare/3.1.2...3.2.0
 [3.1.0]: https://github.com/zygarde-projects/zygarde/compare/3.0.3...3.1.0

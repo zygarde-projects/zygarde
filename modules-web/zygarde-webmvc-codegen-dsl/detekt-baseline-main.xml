@@ -2,7 +2,7 @@
 <SmellBaseline>
   <ManuallySuppressedIssues/>
   <CurrentIssues>
-    <ID>LongParameterList:DslApi.kt:DslApi$( functionName: String, path: String, method: RequestMethod, reqClass: KClass&lt;*&gt;?, reqClassGenericClasses: List&lt;KClass&lt;*&gt;&gt;, resClass: KClass&lt;*&gt;?, resClassGenericClasses: List&lt;KClass&lt;*&gt;&gt;, crossinline dsl: DslApiFunction.() -&gt; Unit )</ID>
+    <ID>LongParameterList:DslApi.kt:DslApi$inline fun buildForMethodReified</ID>
     <ID>MaxLineLength:DslApi.kt:DslApi$buildForMethodReified(functionName, path, RequestMethod.GET, REQ::class, emptyList(), Collection::class, listOf(RES_IN_LIST::class), dsl)</ID>
     <ID>MaxLineLength:DslApi.kt:DslApi$buildForMethodReified(functionName, path, RequestMethod.GET, REQ::class, emptyList(), PageDto::class, listOf(RES_IN_LIST::class), dsl)</ID>
     <ID>MaxLineLength:DslApi.kt:DslApi$buildForMethodReified(functionName, path, RequestMethod.PATCH, REQ::class, emptyList(), RES::class, emptyList(), dsl)</ID>

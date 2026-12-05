@@ -2,9 +2,9 @@
 <SmellBaseline>
   <ManuallySuppressedIssues/>
   <CurrentIssues>
-    <ID>CyclomaticComplexMethod:ZygardeApiPropGenerator.kt:ZygardeApiPropGenerator$private fun toDtoFieldDescription( ref: String, refNullable: Boolean, refClass: TypeName, refCollection: Boolean, fieldElement: Element, dtoName: String, dtoFieldName: String, comment: String, valueProvider: TypeName? = null, entityValueProvider: TypeName? = null, forceNotNull: Boolean = false, forceNullable: Boolean = false, isTransient: Boolean ): DtoFieldDescriptionVo</ID>
-    <ID>LongMethod:ZygardeApiPropGenerator.kt:ZygardeApiPropGenerator$private fun generateModel(element: Element)</ID>
-    <ID>LongParameterList:ZygardeApiPropGenerator.kt:ZygardeApiPropGenerator$( ref: String, refNullable: Boolean, refClass: TypeName, refCollection: Boolean, fieldElement: Element, dtoName: String, dtoFieldName: String, comment: String, valueProvider: TypeName? = null, entityValueProvider: TypeName? = null, forceNotNull: Boolean = false, forceNullable: Boolean = false, isTransient: Boolean )</ID>
+    <ID>CyclomaticComplexMethod:ZygardeApiPropGenerator.kt:ZygardeApiPropGenerator$private fun toDtoFieldDescription: DtoFieldDescriptionVo</ID>
+    <ID>LongMethod:ZygardeApiPropGenerator.kt:ZygardeApiPropGenerator$private fun generateModel</ID>
+    <ID>LongParameterList:ZygardeApiPropGenerator.kt:ZygardeApiPropGenerator$private fun toDtoFieldDescription: DtoFieldDescriptionVo</ID>
     <ID>MaxLineLength:ZygardeApiPropGenerator.kt:ZygardeApiPropGenerator$dtoFieldType = fieldType.kotlin(canBeNullable = if (forceNullable) true else !forceNotNull &amp;&amp; fieldElement.isNullable())</ID>
     <ID>MaxLineLength:ZygardeApiPropGenerator.kt:ZygardeApiPropGenerator$entityValueProvider = safeGetTypeFromAnnotation { additionalDtoProp.entityValueProvider.asTypeName() }.validValueProvider()</ID>
     <ID>MaxLineLength:ZygardeApiPropGenerator.kt:ZygardeApiPropGenerator$generateApplyToEntityExtension = !isTransient &amp;&amp; requestDto.applyValueToEntity &amp;&amp; requestDto.searchType == SearchType.NONE</ID>

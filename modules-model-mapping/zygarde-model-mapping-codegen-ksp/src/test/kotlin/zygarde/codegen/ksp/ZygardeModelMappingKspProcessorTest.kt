@@ -21,7 +21,7 @@ class ZygardeModelMappingKspProcessorTest {
         ClassPathResource("codegen/TestItem.kt").file
       ).map { SourceFile.kotlin(it.name, it.readText()) }
       useKsp2()
-      jvmTarget = "24"
+      jvmTarget = "25"
       symbolProcessorProviders = mutableListOf(ZygardeModelMappingKspProcessorProvider())
       inheritClassPath = true
       messageOutputStream = System.out
@@ -46,7 +46,7 @@ class ZygardeModelMappingKspProcessorTest {
         ClassPathResource("codegen/TestItem.kt").file
       ).map { SourceFile.kotlin(it.name, it.readText()) }
       useKsp2()
-      jvmTarget = "24"
+      jvmTarget = "25"
       symbolProcessorProviders = mutableListOf(ZygardeModelMappingKspProcessorProvider())
       inheritClassPath = true
       messageOutputStream = System.out

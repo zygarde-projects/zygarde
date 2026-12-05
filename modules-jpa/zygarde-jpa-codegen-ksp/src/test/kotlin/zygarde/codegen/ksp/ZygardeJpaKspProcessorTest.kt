@@ -25,7 +25,7 @@ class ZygardeJpaKspProcessorTest {
         SourceFile.kotlin("TestGenerateDao.kt", ClassPathResource("codegen/jpa/TestGenerateDao.kt").file.readText())
       )
       useKsp2()
-      jvmTarget = "24"
+      jvmTarget = "25"
       symbolProcessorProviders = mutableListOf(ZygardeJpaKspProcessorProvider())
       inheritClassPath = true
       messageOutputStream = System.out
@@ -75,7 +75,7 @@ class ZygardeJpaKspProcessorTest {
         ClassPathResource("codegen/jpa/TestGenerateDao.kt").file
       ).map { SourceFile.kotlin(it.name, it.readText()) }
       useKsp2()
-      jvmTarget = "24"
+      jvmTarget = "25"
       symbolProcessorProviders = mutableListOf(ZygardeJpaKspProcessorProvider())
       inheritClassPath = true
       messageOutputStream = System.out
@@ -101,7 +101,7 @@ class ZygardeJpaKspProcessorTest {
         ClassPathResource("codegen/jpa/TestGenerateDao.kt").file
       ).map { SourceFile.kotlin(it.name, it.readText()) }
       useKsp2()
-      jvmTarget = "24"
+      jvmTarget = "25"
       symbolProcessorProviders = mutableListOf(ZygardeJpaKspProcessorProvider())
       inheritClassPath = true
       messageOutputStream = System.out
@@ -120,7 +120,7 @@ class ZygardeJpaKspProcessorTest {
         ClassPathResource("codegen/jpa/TestGenerateScopedQuery.kt").file
       ).map { SourceFile.kotlin(it.name, it.readText()) }
       useKsp2()
-      jvmTarget = "24"
+      jvmTarget = "25"
       symbolProcessorProviders = mutableListOf(ZygardeJpaKspProcessorProvider())
       inheritClassPath = true
       messageOutputStream = System.out
@@ -158,7 +158,7 @@ class ZygardeJpaKspProcessorTest {
         ClassPathResource("codegen/jpa/TestGenerateScopedQuery.kt").file
       ).map { SourceFile.kotlin(it.name, it.readText()) }
       useKsp2()
-      jvmTarget = "24"
+      jvmTarget = "25"
       symbolProcessorProviders = mutableListOf(ZygardeJpaKspProcessorProvider())
       inheritClassPath = true
       messageOutputStream = System.out
@@ -185,7 +185,7 @@ class ZygardeJpaKspProcessorTest {
         ClassPathResource("codegen/jpa/TestGenerateScopedQuery.kt").file
       ).map { SourceFile.kotlin(it.name, it.readText()) }
       useKsp2()
-      jvmTarget = "24"
+      jvmTarget = "25"
       symbolProcessorProviders = mutableListOf(ZygardeJpaKspProcessorProvider())
       inheritClassPath = true
       messageOutputStream = System.out
@@ -213,7 +213,7 @@ class ZygardeJpaKspProcessorTest {
         ClassPathResource("codegen/jpa/TestGenerateScopedQuery.kt").file
       ).map { SourceFile.kotlin(it.name, it.readText()) }
       useKsp2()
-      jvmTarget = "24"
+      jvmTarget = "25"
       symbolProcessorProviders = mutableListOf(ZygardeJpaKspProcessorProvider())
       inheritClassPath = true
       messageOutputStream = System.out
@@ -241,7 +241,7 @@ class ZygardeJpaKspProcessorTest {
         ClassPathResource("codegen/jpa/TestGenerateScopedQuery.kt").file
       ).map { SourceFile.kotlin(it.name, it.readText()) }
       useKsp2()
-      jvmTarget = "24"
+      jvmTarget = "25"
       symbolProcessorProviders = mutableListOf(ZygardeJpaKspProcessorProvider())
       inheritClassPath = true
       messageOutputStream = System.out
@@ -264,7 +264,7 @@ class ZygardeJpaKspProcessorTest {
         ClassPathResource("codegen/jpa/TestGenerateScopedQuery.kt").file
       ).map { SourceFile.kotlin(it.name, it.readText()) }
       useKsp2()
-      jvmTarget = "24"
+      jvmTarget = "25"
       symbolProcessorProviders = mutableListOf(ZygardeJpaKspProcessorProvider())
       inheritClassPath = true
       messageOutputStream = System.out
@@ -294,7 +294,7 @@ class ZygardeJpaKspProcessorTest {
         ClassPathResource("codegen/jpa/TestGenerateScopedQuery.kt").file
       ).map { SourceFile.kotlin(it.name, it.readText()) }
       useKsp2()
-      jvmTarget = "24"
+      jvmTarget = "25"
       symbolProcessorProviders = mutableListOf(ZygardeJpaKspProcessorProvider())
       inheritClassPath = true
       messageOutputStream = System.out
@@ -327,7 +327,7 @@ class ZygardeJpaKspProcessorTest {
         ClassPathResource("codegen/jpa/TestGenerateScopedQuery.kt").file
       ).map { SourceFile.kotlin(it.name, it.readText()) }
       useKsp2()
-      jvmTarget = "24"
+      jvmTarget = "25"
       symbolProcessorProviders = mutableListOf(ZygardeJpaKspProcessorProvider())
       inheritClassPath = true
       messageOutputStream = System.out
@@ -364,7 +364,7 @@ class ZygardeJpaKspProcessorTest {
     val compilation = KotlinCompilation().apply {
       sources = listOf(SourceFile.kotlin(fixture.name, fixture.readText()))
       useKsp2()
-      jvmTarget = "24"
+      jvmTarget = "25"
       symbolProcessorProviders = mutableListOf(ZygardeJpaKspProcessorProvider())
       inheritClassPath = true
     }
@@ -413,7 +413,7 @@ class ZygardeJpaKspProcessorTest {
         ClassPathResource("codegen/jpa/TestGenerateScopedQuery.kt").file
       ).map { SourceFile.kotlin(it.name, it.readText()) }
       useKsp2()
-      jvmTarget = "24"
+      jvmTarget = "25"
       symbolProcessorProviders = mutableListOf(ZygardeJpaKspProcessorProvider())
       inheritClassPath = true
       messageOutputStream = System.out
@@ -440,7 +440,7 @@ class ZygardeJpaKspProcessorTest {
         ClassPathResource("codegen/jpa/TestGenerateScopedQuery.kt").file
       ).map { SourceFile.kotlin(it.name, it.readText()) }
       useKsp2()
-      jvmTarget = "24"
+      jvmTarget = "25"
       symbolProcessorProviders = mutableListOf(ZygardeJpaKspProcessorProvider())
       inheritClassPath = true
       messageOutputStream = System.out
@@ -469,7 +469,7 @@ class ZygardeJpaKspProcessorTest {
         ClassPathResource("codegen/jpa/TestGenerateScopedQuery.kt").file
       ).map { SourceFile.kotlin(it.name, it.readText()) }
       useKsp2()
-      jvmTarget = "24"
+      jvmTarget = "25"
       symbolProcessorProviders = mutableListOf(ZygardeJpaKspProcessorProvider())
       inheritClassPath = true
       messageOutputStream = System.out
@@ -499,7 +499,7 @@ class ZygardeJpaKspProcessorTest {
         ClassPathResource("codegen/jpa/TestGenerateScopedQuery.kt").file
       ).map { SourceFile.kotlin(it.name, it.readText()) }
       useKsp2()
-      jvmTarget = "24"
+      jvmTarget = "25"
       symbolProcessorProviders = mutableListOf(ZygardeJpaKspProcessorProvider())
       inheritClassPath = true
       messageOutputStream = System.out
@@ -526,7 +526,7 @@ class ZygardeJpaKspProcessorTest {
         ClassPathResource("codegen/jpa/TestGenerateScopedQuery.kt").file
       ).map { SourceFile.kotlin(it.name, it.readText()) }
       useKsp2()
-      jvmTarget = "24"
+      jvmTarget = "25"
       symbolProcessorProviders = mutableListOf(ZygardeJpaKspProcessorProvider())
       inheritClassPath = true
       messageOutputStream = System.out
@@ -562,7 +562,7 @@ class ZygardeJpaKspProcessorTest {
     val compilation = KotlinCompilation().apply {
       sources = listOf(SourceFile.kotlin(fixture.name, fixture.readText()))
       useKsp2()
-      jvmTarget = "24"
+      jvmTarget = "25"
       symbolProcessorProviders = mutableListOf(ZygardeJpaKspProcessorProvider())
       inheritClassPath = true
       kspArgs[ZygardeJpaKspOptions.DAO_INHERIT] = "zygarde.data.jpa.dao.ZygardeEnhancedDao"
@@ -630,7 +630,7 @@ class ZygardeJpaKspProcessorTest {
         ClassPathResource("codegen/jpa/TestGenerateDao.kt").file
       ).map { SourceFile.kotlin(it.name, it.readText()) }
       useKsp2()
-      jvmTarget = "24"
+      jvmTarget = "25"
       symbolProcessorProviders = mutableListOf(ZygardeJpaKspProcessorProvider())
       inheritClassPath = true
       messageOutputStream = System.out

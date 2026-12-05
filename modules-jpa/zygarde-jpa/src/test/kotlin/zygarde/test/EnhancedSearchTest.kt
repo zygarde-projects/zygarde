@@ -432,6 +432,7 @@ class EnhancedSearchTest {
   @Test
   fun `select for prop`() {
     bookDao.selectOne(Book::name) {
+      distinct()
       field(Book::name) eq "zygarde"
     } shouldBe "zygarde"
 

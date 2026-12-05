@@ -53,10 +53,10 @@ buildscript {
 }
 
 plugins {
-  kotlin("jvm") version "2.2.20" apply false
-  kotlin("kapt") version "2.2.20" apply false
-  kotlin("plugin.spring") version "2.2.20" apply false
-  id("org.springframework.boot") version "4.0.8" apply false
+  kotlin("jvm") version "2.4.21" apply false
+  kotlin("kapt") version "2.4.21" apply false
+  kotlin("plugin.spring") version "2.4.21" apply false
+  id("org.springframework.boot") version "4.2.0" apply false
   id("io.spring.dependency-management") version "1.1.7" apply false
 }
 
@@ -73,7 +73,7 @@ subprojects {
   apply(plugin = "kotlin")
 
   configure<JavaPluginExtension> {
-    toolchain.languageVersion.set(JavaLanguageVersion.of(24))
+    toolchain.languageVersion.set(JavaLanguageVersion.of(25))
   }
 
   dependencies {
@@ -98,7 +98,7 @@ plugins {
 }
 
 dependencies {
-  api("org.springframework.boot:spring-boot-starter-data-jpa:4.0.8")
+  api("org.springframework.boot:spring-boot-starter-data-jpa:4.2.0")
   api("io.github.zygarde-projects:zygarde-jpa:VERSION")
   kapt("io.github.zygarde-projects:zygarde-jpa-codegen:VERSION")
 }
@@ -124,7 +124,7 @@ plugins {
 
 dependencies {
   api(project(":my-app-domain"))
-  api("org.springframework.boot:spring-boot-starter-data-jpa:4.0.8")
+  api("org.springframework.boot:spring-boot-starter-data-jpa:4.2.0")
   api("io.github.zygarde-projects:zygarde-jpa:VERSION")
 }
 
@@ -154,10 +154,10 @@ plugins {
 
 dependencies {
   api(project(":my-app-codegen"))
-  implementation("org.springframework.boot:spring-boot-starter:4.0.8")
+  implementation("org.springframework.boot:spring-boot-starter:4.2.0")
   implementation("io.github.zygarde-projects:zygarde-core:VERSION")
 
-  testImplementation("org.springframework.boot:spring-boot-starter-test:4.0.8")
+  testImplementation("org.springframework.boot:spring-boot-starter-test:4.2.0")
   testImplementation("io.mockk:mockk:1.12.0")
 }
 ```
@@ -177,13 +177,13 @@ plugins {
 
 dependencies {
   implementation(project(":my-app-service"))
-  implementation("org.springframework.boot:spring-boot-starter-webmvc:4.0.8")
+  implementation("org.springframework.boot:spring-boot-starter-webmvc:4.2.0")
   implementation("io.github.zygarde-projects:zygarde-webmvc:VERSION")
 
   runtimeOnly("com.h2database:h2")
 
-  testImplementation("org.springframework.boot:spring-boot-starter-test:4.0.8")
-  testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test:4.0.8")
+  testImplementation("org.springframework.boot:spring-boot-starter-test:4.2.0")
+  testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test:4.2.0")
 }
 
 springBoot {

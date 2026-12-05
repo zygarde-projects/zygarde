@@ -3,8 +3,8 @@
 **Zygarde** is a powerful Kotlin framework for simplifying enterprise application development with Spring Boot. It provides code generation, JPA enhancements with type-safe search DSL, model mapping, and web/REST utilities.
 
 [![Documentation](https://img.shields.io/badge/docs-latest-blue.svg)](https://zygarde-projects.github.io/zygarde/)
-[![Kotlin](https://img.shields.io/badge/Kotlin-2.2.20-blue.svg?logo=kotlin)](https://kotlinlang.org)
-[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.0.8-green.svg)](https://spring.io/projects/spring-boot)
+[![Kotlin](https://img.shields.io/badge/Kotlin-2.4.21-blue.svg?logo=kotlin)](https://kotlinlang.org)
+[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.2.0-green.svg)](https://spring.io/projects/spring-boot)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://www.apache.org/licenses/LICENSE-2.0)
 
 ## Features
@@ -50,12 +50,12 @@ Complete REST API layer generation with consistent error handling and validation
 ```kotlin
 // build.gradle.kts
 plugins {
-  kotlin("jvm") version "2.2.20"
-  kotlin("kapt") version "2.2.20"
+  kotlin("jvm") version "2.4.21"
+  kotlin("kapt") version "2.4.21"
 }
 
 java {
-  toolchain.languageVersion.set(JavaLanguageVersion.of(24))
+  toolchain.languageVersion.set(JavaLanguageVersion.of(25))
 }
 
 dependencies {
@@ -127,10 +127,10 @@ Check out the sample applications:
 
 ## Tech Stack
 
-- **Kotlin** 2.2.20
-- **Spring Boot** 4.0.8
-- **Gradle** 8.14.4 (Kotlin DSL)
-- **JDK** 24
+- **Kotlin** 2.4.21
+- **Spring Boot** 4.2.0
+- **Gradle** 9.2.1 (Kotlin DSL)
+- **JDK** 25
 
 ## Build Commands
 

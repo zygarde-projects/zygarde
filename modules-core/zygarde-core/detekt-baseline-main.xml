@@ -7,8 +7,8 @@
     <ID>MaxLineLength:SearchRange.kt:SearchRange.Date$SearchRangeLocalDateTime : SearchRange</ID>
     <ID>MaxLineLength:SearchRange.kt:SearchRange.Number$SearchRangeBigDecimal : SearchRange</ID>
     <ID>MaxLineLength:SearchRangeOverlap.kt:SearchDateTimeRangeOverlap : SearchRangeOverlap</ID>
-    <ID>ReturnCount:DateUtils.kt:DateUtils$fun overlap( srcStart: LocalDateTime, srcEnd: LocalDateTime, targetStart: LocalDateTime, targetEnd: LocalDateTime, ): Boolean</ID>
-    <ID>ReturnCount:ExceptionExtensions.kt:private fun buildException( errorCode: ErrorCode, message: String?, args: Array&lt;out Any?&gt; ): BusinessException</ID>
+    <ID>ReturnCount:DateUtils.kt:DateUtils$fun overlap: Boolean</ID>
+    <ID>ReturnCount:ExceptionExtensions.kt:private fun buildException: BusinessException</ID>
     <ID>SpreadOperator:ExceptionExtensions.kt:(errorCode, message, *args)</ID>
     <ID>SwallowedException:ExceptionExtensions.kt:t: Throwable</ID>
     <ID>TooGenericExceptionCaught:ExceptionExtensions.kt:t: Throwable</ID>

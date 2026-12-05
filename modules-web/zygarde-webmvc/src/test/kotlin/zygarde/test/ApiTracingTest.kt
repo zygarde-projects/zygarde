@@ -1,23 +1,22 @@
 package zygarde.test
 
-import io.kotest.matchers.shouldBe
 import org.junit.jupiter.api.Test
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.boot.test.context.SpringBootTest
-import org.springframework.boot.resttestclient.TestRestTemplate
-import org.springframework.boot.resttestclient.autoconfigure.AutoConfigureTestRestTemplate
-import org.springframework.boot.resttestclient.getForObject
+import org.springframework.boot.resttestclient.autoconfigure.AutoConfigureRestTestClient
+import org.springframework.test.web.servlet.client.RestTestClient
 import org.springframework.test.context.ActiveProfiles
 
-@AutoConfigureTestRestTemplate
+@AutoConfigureRestTestClient
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT, classes = [ZygardeWebMvcTestApplication::class])
 @ActiveProfiles("test")
 class ApiTracingTest {
   @Autowired
-  lateinit var testRestTemplate: TestRestTemplate
+  lateinit var client: RestTestClient
 
   @Test
   fun `get correct api id from tracing`() {
-    testRestTemplate.getForObject<String>("/apiId") shouldBe "TestApi.getApiId"
+    client.get().uri("/apiId").exchange().expectStatus().isOk()
+      .expectBody(String::class.java).isEqualTo("TestApi.getApiId")
   }
 }

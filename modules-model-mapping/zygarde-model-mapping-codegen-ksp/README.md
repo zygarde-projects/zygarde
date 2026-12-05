@@ -14,7 +14,7 @@ A KSP (Kotlin Symbol Processing) based code generator for model mapping. This mo
 
 ```kotlin
 plugins {
-    id("com.google.devtools.ksp") version "2.2.20-2.0.4"
+    id("com.google.devtools.ksp") version "2.3.14"
 }
 
 dependencies {

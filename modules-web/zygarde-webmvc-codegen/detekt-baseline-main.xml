@@ -2,8 +2,8 @@
 <SmellBaseline>
   <ManuallySuppressedIssues/>
   <CurrentIssues>
-    <ID>CyclomaticComplexMethod:ZygardeApiGenerator.kt:ZygardeApiGenerator$fun generateApi(elements: Collection&lt;Element&gt;)</ID>
-    <ID>LongMethod:ZygardeApiGenerator.kt:ZygardeApiGenerator$fun generateApi(elements: Collection&lt;Element&gt;)</ID>
+    <ID>CyclomaticComplexMethod:ZygardeApiGenerator.kt:ZygardeApiGenerator$fun generateApi</ID>
+    <ID>LongMethod:ZygardeApiGenerator.kt:ZygardeApiGenerator$fun generateApi</ID>
     <ID>MaxLineLength:ZygardeApiGenerator.kt:ZygardeApiGenerator$responseTypeGenericArguments = listOfNotNull(resRefTypeName.takeIf { genApi.resCollection || genApi.resPage })</ID>
     <ID>MaxLineLength:ZygardeApiGenerator.kt:ZygardeApiGenerator$result.apiInterfaces.forEach { it.writeTo(getFolderToGenerate(ZygardeApiGeneratorTargetFolder::generateApiInterfacesTo)) }</ID>
     <ID>MaxLineLength:ZygardeApiGenerator.kt:ZygardeApiGenerator$result.controllers.forEach { it.writeTo(getFolderToGenerate(ZygardeApiGeneratorTargetFolder::generateControllersTo)) }</ID>

@@ -73,7 +73,7 @@ class ZygardeApiPropGeneratorComprehensiveTest {
       sources = listOf(
         ClassPathResource(resourcePath).file
       ).map { SourceFile.fromPath(it) }
-      jvmTarget = JvmTarget.JVM_24.description
+      jvmTarget = JvmTarget.JVM_25.description
       annotationProcessors = listOf(ZygardeApiPropProcessor())
       inheritClassPath = true
       messageOutputStream = System.out

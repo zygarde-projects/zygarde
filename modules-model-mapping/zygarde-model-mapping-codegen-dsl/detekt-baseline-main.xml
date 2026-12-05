@@ -5,20 +5,20 @@
     <ID>AbstractClassCanBeConcreteClass:ModelFieldDsl.kt:ModelFieldDsl$ModelFieldDsl</ID>
     <ID>AbstractClassCanBeConcreteClass:ModelMappingCodegenSpec.kt:ModelMappingCodegenSpec$ModelMappingCodegenSpec</ID>
     <ID>AbstractClassCanBeConcreteClass:ModelMappingDslCodegen.kt:ModelMappingDslCodegen$ModelMappingDslCodegen</ID>
-    <ID>CyclomaticComplexMethod:ApiPropSharedGenerator.kt:ApiPropSharedGenerator$fun generateSearchExtensionFunction( entityTypeName: TypeName, dtoPackageName: String, searchPackageName: String, dtoName: String, dtoFieldDescriptions: List&lt;DtoFieldDescriptionVo&gt; ): FunSpec</ID>
-    <ID>CyclomaticComplexMethod:DtoFieldMappingCodeGenerator.kt:DtoFieldMappingCodeGenerator$private fun generateDtoAssemblers(): List&lt;FileSpec&gt;</ID>
-    <ID>CyclomaticComplexMethod:DtoFieldMappingCodeGenerator.kt:DtoFieldMappingCodeGenerator$private fun generateDtos(): List&lt;FileSpec&gt;</ID>
-    <ID>CyclomaticComplexMethod:DtoFieldMappingCodeGenerator.kt:DtoFieldMappingCodeGenerator$private fun generateMapToDtoExtension(): List&lt;FileSpec&gt;</ID>
+    <ID>CyclomaticComplexMethod:ApiPropSharedGenerator.kt:ApiPropSharedGenerator$fun generateSearchExtensionFunction: FunSpec</ID>
+    <ID>CyclomaticComplexMethod:DtoFieldMappingCodeGenerator.kt:DtoFieldMappingCodeGenerator$private fun generateDtoAssemblers: List&lt;FileSpec&gt;</ID>
+    <ID>CyclomaticComplexMethod:DtoFieldMappingCodeGenerator.kt:DtoFieldMappingCodeGenerator$private fun generateDtos: List&lt;FileSpec&gt;</ID>
+    <ID>CyclomaticComplexMethod:DtoFieldMappingCodeGenerator.kt:DtoFieldMappingCodeGenerator$private fun generateMapToDtoExtension: List&lt;FileSpec&gt;</ID>
     <ID>HasPlatformType:DtoFieldMappingCodeGenerator.kt:DtoFieldMappingCodeGenerator$val dtoPackageName = System.getProperty("zygarde.codegen.dsl.model-mapping.dto-package", "zygarde.codegen.data.dto")</ID>
     <ID>HasPlatformType:DtoFieldMappingCodeGenerator.kt:DtoFieldMappingCodeGenerator$val modelExtensionPackageName = System.getProperty("zygarde.codegen.dsl.model-mapping.extension-package", "zygarde.codegen.model.extensions")</ID>
     <ID>LargeClass:DtoFieldMappingCodeGenerator.kt:DtoFieldMappingCodeGenerator</ID>
-    <ID>LongMethod:ApiPropSharedGenerator.kt:ApiPropSharedGenerator$fun buildDtoClassesAndExtensions( entityTypeName: TypeName, dtoPackageName: String, searchPackageName: String, dtoExtensionName: String, allDescriptions: List&lt;DtoFieldDescriptionVo&gt;, dtoInheritMap: Map&lt;String, TypeName&gt; ): Pair&lt;Map&lt;String, TypeSpec&gt;, FileSpec.Builder&gt;</ID>
-    <ID>LongMethod:DtoFieldMappingCodeGenerator.kt:DtoFieldMappingCodeGenerator$private fun generateCompoundDtoBuilder(): List&lt;FileSpec&gt;</ID>
-    <ID>LongMethod:DtoFieldMappingCodeGenerator.kt:DtoFieldMappingCodeGenerator$private fun generateDtoAssemblers(): List&lt;FileSpec&gt;</ID>
-    <ID>LongMethod:DtoFieldMappingCodeGenerator.kt:DtoFieldMappingCodeGenerator$private fun generateDtos(): List&lt;FileSpec&gt;</ID>
-    <ID>LongMethod:DtoFieldMappingCodeGenerator.kt:DtoFieldMappingCodeGenerator$private fun generateMapToDtoExtension(): List&lt;FileSpec&gt;</ID>
-    <ID>LongParameterList:ApiPropSharedGenerator.kt:ApiPropSharedGenerator$( entityTypeName: TypeName, dtoPackageName: String, searchPackageName: String, dtoExtensionName: String, allDescriptions: List&lt;DtoFieldDescriptionVo&gt;, dtoInheritMap: Map&lt;String, TypeName&gt; )</ID>
-    <ID>LongParameterList:DtoFieldMapping.kt:DtoFieldMapping$( open var modelField: ModelMetaField, open var dto: CodegenDto, open var comment: String? = null, open var dtoRef: CodegenDto? = null, open var dtoRefClass: ClassName? = null, open var refCollection: Boolean = false, open var forceNull: ForceNull = ForceNull.NONE, open var validations: MutableList&lt;DtoFieldValidation&gt; = mutableListOf(), open var compound: Boolean = false, open var additionalAnnotations: List&lt;AnnotationSpec&gt; = emptyList(), )</ID>
+    <ID>LongMethod:ApiPropSharedGenerator.kt:ApiPropSharedGenerator$fun buildDtoClassesAndExtensions: Pair&lt;Map&lt;String, TypeSpec&gt;, FileSpec.Builder&gt;</ID>
+    <ID>LongMethod:DtoFieldMappingCodeGenerator.kt:DtoFieldMappingCodeGenerator$private fun generateCompoundDtoBuilder: List&lt;FileSpec&gt;</ID>
+    <ID>LongMethod:DtoFieldMappingCodeGenerator.kt:DtoFieldMappingCodeGenerator$private fun generateDtoAssemblers: List&lt;FileSpec&gt;</ID>
+    <ID>LongMethod:DtoFieldMappingCodeGenerator.kt:DtoFieldMappingCodeGenerator$private fun generateDtos: List&lt;FileSpec&gt;</ID>
+    <ID>LongMethod:DtoFieldMappingCodeGenerator.kt:DtoFieldMappingCodeGenerator$private fun generateMapToDtoExtension: List&lt;FileSpec&gt;</ID>
+    <ID>LongParameterList:ApiPropSharedGenerator.kt:ApiPropSharedGenerator$fun buildDtoClassesAndExtensions: Pair&lt;Map&lt;String, TypeSpec&gt;, FileSpec.Builder&gt;</ID>
+    <ID>LongParameterList:DtoFieldMapping.kt:DtoFieldMapping</ID>
     <ID>MaxLineLength:ApiPropSharedGenerator.kt:ApiPropSharedGenerator$SearchType.LIST_CONTAINS_ANY -&gt; functionBuilder.addStatement("%M() containsAny req.$fieldName", fieldExtensionMember)</ID>
     <ID>MaxLineLength:ApiPropSharedGenerator.kt:ApiPropSharedGenerator$functionBuilder.addStatement(indent + "req.${fieldDescriptionVo.dtoFieldName}?.let{ this.${fieldDescriptionVo.entityFieldName} = it }")</ID>
     <ID>MaxLineLength:ApiPropSharedGenerator.kt:ApiPropSharedGenerator$functionBuilder.addStatement(indent + "this.${fieldDescriptionVo.entityFieldName} = req.${fieldDescriptionVo.dtoFieldName}")</ID>
@@ -49,7 +49,7 @@
     <ID>MaxLineLength:ModelToDtoDsl.kt:ModelToDtoDsl$modelField = ModelMetaField(modelClass.asTypeName(), fieldName, Any::class.asClassName(), nullable, extra = true)</ID>
     <ID>MaxLineLength:ModelToDtoDsl.kt:ModelToDtoDsl$modelField = ModelMetaField(modelClass.asTypeName(), fieldName, Any::class.asTypeName(), nullable, extra = true)</ID>
     <ID>NoNameShadowing:DtoFieldMappingCodeGenerator.kt:DtoFieldMappingCodeGenerator${ it.dto }</ID>
-    <ID>ReturnCount:DtoFieldMappingCodeGenerator.kt:DtoFieldMappingCodeGenerator$private fun buildSchemaAnnotation( mapping: DtoFieldMapping?, fieldType: TypeName, comment: String, ): AnnotationSpec</ID>
+    <ID>ReturnCount:DtoFieldMappingCodeGenerator.kt:DtoFieldMappingCodeGenerator$private fun buildSchemaAnnotation: AnnotationSpec</ID>
     <ID>SafeCast:DtoFieldMappingCodeGenerator.kt:DtoFieldMappingCodeGenerator$if (it is DtoFieldMapping.ModelApplyFromDtoFieldMappingVo) it else null</ID>
     <ID>SafeCast:DtoFieldMappingCodeGenerator.kt:DtoFieldMappingCodeGenerator$if (it is DtoFieldMapping.ModelToDtoFieldMappingVo) it else null</ID>
     <ID>SafeCast:DtoFieldMappingCodeGenerator.kt:DtoFieldMappingCodeGenerator$if (it is DtoFieldMapping.PatchReqFieldMapping) it else null</ID>

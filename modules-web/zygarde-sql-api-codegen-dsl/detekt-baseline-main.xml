@@ -2,12 +2,12 @@
 <SmellBaseline>
   <ManuallySuppressedIssues/>
   <CurrentIssues>
-    <ID>CyclomaticComplexMethod:DslSqlQuery.kt:DslSqlQuery$internal fun toSqlQueryToGenerateVo( apiName: String?, sqlValidationRules: List&lt;SqlValidationRule&gt;, ): SqlQueryToGenerateVo</ID>
+    <ID>CyclomaticComplexMethod:DslSqlQuery.kt:DslSqlQuery$internal fun toSqlQueryToGenerateVo: SqlQueryToGenerateVo</ID>
     <ID>LargeClass:SqlApiGenerator.kt:SqlApiGenerator</ID>
-    <ID>LongMethod:DslSqlQuery.kt:DslSqlQuery$internal fun toSqlQueryToGenerateVo( apiName: String?, sqlValidationRules: List&lt;SqlValidationRule&gt;, ): SqlQueryToGenerateVo</ID>
-    <ID>LongMethod:SqlApiGenerator.kt:SqlApiGenerator$private fun SqlApiToGenerateVo.generateServiceImplFileSpec(): FileSpec</ID>
-    <ID>LongMethod:SqlApiGenerator.kt:SqlApiGenerator$private fun SqlQueryToGenerateVo.toProviderServiceFunctionBody( responseClass: ClassName, sqlConstantName: String, countSqlConstantName: String?, ): CodeBlock</ID>
-    <ID>LongParameterList:SqlApiGenerator.kt:SqlApiGenerator$( config: SqlApiDslCodegenConfig, query: SqlQueryToGenerateVo, sqlConstantName: String, countSqlConstantName: String?, transactionPolicy: SqlApiTransactionPolicy, transactionManagerQualifier: String?, )</ID>
+    <ID>LongMethod:DslSqlQuery.kt:DslSqlQuery$internal fun toSqlQueryToGenerateVo: SqlQueryToGenerateVo</ID>
+    <ID>LongMethod:SqlApiGenerator.kt:SqlApiGenerator$private fun SqlApiToGenerateVo.generateServiceImplFileSpec: FileSpec</ID>
+    <ID>LongMethod:SqlApiGenerator.kt:SqlApiGenerator$private fun SqlQueryToGenerateVo.toProviderServiceFunctionBody: CodeBlock</ID>
+    <ID>LongParameterList:SqlApiGenerator.kt:SqlApiGenerator$private fun generateServiceFunction: FunSpec</ID>
     <ID>MaxLineLength:DslSqlCommand.kt:DslSqlCommand$"SQL command '$functionName' declares parameters that are not used by SQL: ${unusedDeclaredParamNames.joinToString()}"</ID>
     <ID>MaxLineLength:DslSqlCommand.kt:DslSqlCommand$"SQL command '$functionName' declares path parameters that are not present in path '$path': ${missingPathParamNames.joinToString()}"</ID>
     <ID>MaxLineLength:DslSqlCommand.kt:DslSqlCommand$inline</ID>
@@ -30,8 +30,8 @@
     <ID>MaxLineLength:SqlApiGenerator.kt:SqlApiGenerator$val hasConflict = definitions.any { (_, fields) -&gt; fields.map { it.toDtoField() } != firstFields.map { it.toDtoField() } }</ID>
     <ID>MaxLineLength:SqlApiGenerator.kt:SqlApiGenerator$val providerTypes = queries.flatMap { it.providerFields.map { providerField -&gt; providerField.providerType } }.distinct()</ID>
     <ID>MaxLineLength:SqlSelectParser.kt:SqlSelectParser$val duplicateAliases = columnAliases.groupBy { it.lowercase() }.filterValues { it.size &gt; 1 }.values.map { it.first() }</ID>
-    <ID>ThrowsCount:SqlSelectParser.kt:SqlSelectParser$private fun parseOutputColumns(statement: PlainSelect): List&lt;String&gt;</ID>
-    <ID>ThrowsCount:SqlSelectParser.kt:SqlSelectParser$private fun parseStatement(sql: String): PlainSelect</ID>
+    <ID>ThrowsCount:SqlSelectParser.kt:SqlSelectParser$private fun parseOutputColumns: List&lt;String&gt;</ID>
+    <ID>ThrowsCount:SqlSelectParser.kt:SqlSelectParser$private fun parseStatement: PlainSelect</ID>
     <ID>TooGenericExceptionCaught:SqlCommandParser.kt:SqlCommandParser$e: Exception</ID>
     <ID>TooGenericExceptionCaught:SqlSelectParser.kt:SqlSelectParser$e: Exception</ID>
     <ID>TooGenericExceptionCaught:SqlValidationRule.kt:e: Exception</ID>

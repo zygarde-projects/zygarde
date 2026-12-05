@@ -12,7 +12,7 @@ You'll learn to:
 
 ## Prerequisites
 
-- JDK 24
+- JDK 25
 - Basic knowledge of Kotlin and Spring Boot
 - Completed [Quick Start](../getting-started/quick-start.md)
 
@@ -30,14 +30,14 @@ Add Zygarde JPA dependencies:
 ```kotlin
 // build.gradle.kts
 plugins {
-  kotlin("jvm") version "2.2.20"
-  kotlin("kapt") version "2.2.20"
-  kotlin("plugin.spring") version "2.2.20"
-  id("org.springframework.boot") version "4.0.8"
+  kotlin("jvm") version "2.4.21"
+  kotlin("kapt") version "2.4.21"
+  kotlin("plugin.spring") version "2.4.21"
+  id("org.springframework.boot") version "4.2.0"
 }
 
 java {
-  toolchain.languageVersion.set(JavaLanguageVersion.of(24))
+  toolchain.languageVersion.set(JavaLanguageVersion.of(25))
 }
 
 dependencies {

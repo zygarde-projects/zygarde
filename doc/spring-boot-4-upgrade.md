@@ -1,5 +1,10 @@
 # Spring Boot 4 and Java 24 migration
 
+> **Current baseline:** the `v4` branch has since moved to Spring Boot 4.2.0, Spring Cloud 2026.0.0, and Java 25.
+> See [Update: Spring Boot 4.2 and Java 25 baseline](#update-spring-boot-42-and-java-25-baseline) for the versions
+> in use now. The sections before it are kept unchanged as the record of the original Spring Boot 4.0.8 / Java 24
+> migration that shipped as Zygarde 4.0.0.
+
 The `v4` branch upgrades all Zygarde modules, processors, and sample applications
 to one Spring Boot 4 dependency set. Java 24 is required for compiling Zygarde and
 for running its published bytecode.
@@ -63,6 +68,42 @@ its Java 24 toolchain through Foojay:
 All four commands passed locally on 2026-09-27 using Java 24. `build` includes
 the unit and sample integration tests. The tracked DSL samples were regenerated
 successfully with the DSL API, GraphQL API, and SQL API generator tasks.
+
+## Update: Spring Boot 4.2 and Java 25 baseline
+
+Zygarde 4.1.0 targets Spring Boot 4.2.0. Java 25 is the minimum for compiling and running
+Zygarde 4.1.0. Applications running Java 24 can continue using Zygarde 4.0.0.
+
+| Component | Version |
+| --- | --- |
+| Spring Boot Gradle plugin and BOM | 4.2.0 |
+| Spring Cloud BOM | 2026.0.0 |
+| Gradle wrapper | 9.2.1 |
+| Kotlin Gradle plugins | 2.4.21 |
+| KSP | 2.3.14 |
+| Compile testing (kctfork) | 0.15.0 |
+| detekt Gradle plugin | 2.0.0-alpha.2 |
+| Java toolchain, source, target, and Kotlin JVM target | 25 |
+
+Components not listed here keep the versions from the table in [Versions](#versions).
+The wrapper selects a Java 25 daemon so that KSP can load the processors compiled for Java 25.
+Install a Java 25 JDK or let Gradle download it through Foojay. Run the commands in
+[Verification](#verification) with Java 25 to check a local build; the results
+recorded in that section are for the original Java 24 migration.
+
+### Single-value JPA projections
+
+A scalar `selectOne` query that matches multiple rows can throw `IncorrectResultSizeDataAccessException`
+even when all the projected values are equal. For example, to retrieve a single title shared by several books:
+
+```kotlin
+bookDao.selectOne(Book::name) {
+  distinct()
+  field(Book::name) eq "zygarde"
+}
+```
+
+If the query can return several different values, use `select` to retrieve the list.
 
 ## References
 

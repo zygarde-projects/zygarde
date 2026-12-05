@@ -2,10 +2,10 @@
 <SmellBaseline>
   <ManuallySuppressedIssues/>
   <CurrentIssues>
-    <ID>CyclomaticComplexMethod:ZygardeApiKspProcessor.kt:ZygardeApiKspProcessor$private fun generateApis(elements: List&lt;KSClassDeclaration&gt;)</ID>
-    <ID>LongMethod:ZygardeApiKspProcessor.kt:ZygardeApiKspProcessor$private fun generateApis(elements: List&lt;KSClassDeclaration&gt;)</ID>
-    <ID>ReturnCount:ZygardeApiKspProcessor.kt:ZygardeApiKspProcessor$override fun process(resolver: Resolver): List&lt;KSAnnotated&gt;</ID>
-    <ID>ReturnCount:ZygardeStaticOptionApiKspProcessor.kt:ZygardeStaticOptionApiKspProcessor$override fun process(resolver: Resolver): List&lt;KSAnnotated&gt;</ID>
+    <ID>CyclomaticComplexMethod:ZygardeApiKspProcessor.kt:ZygardeApiKspProcessor$private fun generateApis</ID>
+    <ID>LongMethod:ZygardeApiKspProcessor.kt:ZygardeApiKspProcessor$private fun generateApis</ID>
+    <ID>ReturnCount:ZygardeApiKspProcessor.kt:ZygardeApiKspProcessor$override fun process: List&lt;KSAnnotated&gt;</ID>
+    <ID>ReturnCount:ZygardeStaticOptionApiKspProcessor.kt:ZygardeStaticOptionApiKspProcessor$override fun process: List&lt;KSAnnotated&gt;</ID>
     <ID>UnsafeCallOnNullableType:ZygardeStaticOptionApiKspProcessor.kt:ZygardeStaticOptionApiKspProcessor$OptionEnum::class.qualifiedName!!</ID>
     <ID>UnusedPrivateProperty:ZygardeApiKspProcessor.kt:ZygardeApiKspProcessor$private val logger: KSPLogger = environment.logger</ID>
     <ID>UnusedVariable:ZygardeApiKspProcessor.kt:ZygardeApiKspProcessor$apiGroup</ID>

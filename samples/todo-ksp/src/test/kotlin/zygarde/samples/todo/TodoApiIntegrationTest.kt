@@ -6,12 +6,8 @@ import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.boot.test.context.SpringBootTest
-import org.springframework.boot.resttestclient.TestRestTemplate
-import org.springframework.boot.resttestclient.autoconfigure.AutoConfigureTestRestTemplate
-import org.springframework.boot.resttestclient.getForObject
-import org.springframework.boot.resttestclient.postForObject
-import org.springframework.http.HttpEntity
-import org.springframework.http.HttpMethod
+import org.springframework.boot.resttestclient.autoconfigure.AutoConfigureRestTestClient
+import org.springframework.test.web.servlet.client.RestTestClient
 import org.springframework.test.annotation.DirtiesContext
 import zygarde.core.exception.ApiErrorCode
 import zygarde.core.exception.BusinessException
@@ -35,7 +31,7 @@ import zygarde.samples.todo.generated.search.id
 import zygarde.samples.todo.generated.search.priority
 import io.kotest.assertions.throwables.shouldThrow
 
-@AutoConfigureTestRestTemplate
+@AutoConfigureRestTestClient
 @SpringBootTest(
   webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
   classes = [TodoApplication::class],
@@ -44,7 +40,7 @@ import io.kotest.assertions.throwables.shouldThrow
 @DirtiesContext
 class TodoApiIntegrationTest {
   @Autowired
-  lateinit var restTemplate: TestRestTemplate
+  lateinit var client: RestTestClient
 
   @Autowired
   lateinit var todoDao: TodoDao
@@ -59,32 +55,31 @@ class TodoApiIntegrationTest {
 
   @Test
   fun `todo API should create list update and expose static options`() {
-    val created = restTemplate.postForObject<TodoDto>(
-      "/api/todo",
-      CreateTodoReq(description = "write tests", priority = 1)
-    )!!
+    val created = client.post().uri("/api/todo")
+      .body(CreateTodoReq(description = "write tests", priority = 1))
+      .exchange().expectStatus().is2xxSuccessful()
+      .expectBody(TodoDto::class.java).returnResult().responseBody!!
 
     created.description shouldBe "write tests"
     created.priority shouldBe 1
     todoService.searchByDescription("write tests") shouldHaveSize 1
 
-    val listed = restTemplate.getForObject<Array<TodoDto>>("/api/todo")!!.toList()
+    val listed = client.get().uri("/api/todo").exchange().expectStatus().isOk()
+      .expectBody(Array<TodoDto>::class.java).returnResult().responseBody!!.toList()
     listed shouldHaveSize 1
     listed.first().id shouldBe created.id
 
-    restTemplate.exchange(
-      "/api/todo/${created.id}",
-      HttpMethod.PUT,
-      HttpEntity(UpdateTodoReq(description = "ship coverage", priority = 2)),
-      TodoDto::class.java
-    ).body!!.also {
+    client.put().uri("/api/todo/${created.id}")
+      .body(UpdateTodoReq(description = "ship coverage", priority = 2))
+      .exchange().expectStatus().isOk()
+      .expectBody(TodoDto::class.java).returnResult().responseBody!!.also {
       it.id shouldBe created.id
       it.description shouldBe "ship coverage"
       it.priority shouldBe 2
     }
 
-    val statuses = restTemplate.getForObject<Array<Map<String, Any>>>("/api/staticOptions/todoStatus")!!.toList()
-    statuses.map { it["key"] } shouldBe listOf("DOING", "DONE")
+    client.get().uri("/api/staticOptions/todoStatus").exchange().expectStatus().isOk()
+      .expectBody().jsonPath("$[*].key").isEqualTo(listOf("DOING", "DONE"))
   }
 
   @Test

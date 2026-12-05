@@ -37,7 +37,7 @@ fun KProperty<*>.resolvable(): KProperty<*> =
 fun KProperty<*>.javaFieldOrNull(): Field? =
   try {
     resolvable().javaField
-  } catch (e: KotlinReflectionInternalError) {
+  } catch (_: KotlinReflectionInternalError) {
     null
   }
 
@@ -48,6 +48,6 @@ fun KProperty<*>.javaFieldOrNull(): Field? =
 fun KProperty<*>.javaGetterOrNull(): Method? =
   try {
     resolvable().javaGetter
-  } catch (e: KotlinReflectionInternalError) {
+  } catch (_: KotlinReflectionInternalError) {
     null
   }

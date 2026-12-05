@@ -2,13 +2,13 @@
 <SmellBaseline>
   <ManuallySuppressedIssues/>
   <CurrentIssues>
-    <ID>CyclomaticComplexMethod:GraphQlApiGenerator.kt:GraphQlApiGenerator$private fun validateUniqueGraphQlDeclarations()</ID>
-    <ID>CyclomaticComplexMethod:WebMvcApiGenerator.kt:WebMvcApiGenerator$private fun ApiToGenerateVo.generate()</ID>
-    <ID>LongMethod:CrudServiceImplGenerator.kt:CrudServiceImplGenerator$private fun ApiToGenerateVo.generateCrudServiceImpl(crudService: CrudServiceImplToGenerateVo): FileSpec</ID>
-    <ID>LongMethod:GraphQlApiGenerator.kt:GraphQlApiGenerator$private fun GraphQlApiToGenerateVo.generate()</ID>
-    <ID>LongMethod:GraphQlApiGenerator.kt:GraphQlApiGenerator$private fun validateUniqueGraphQlDeclarations()</ID>
-    <ID>LongMethod:StaticOptionApiGeneratorSupport.kt:StaticOptionApiGeneratorSupport$fun generateStaticOptionController(elements: Collection&lt;StaticOptionApiMeta&gt;): FileSpec</ID>
-    <ID>LongMethod:WebMvcApiGenerator.kt:WebMvcApiGenerator$private fun ApiToGenerateVo.generate()</ID>
+    <ID>CyclomaticComplexMethod:GraphQlApiGenerator.kt:GraphQlApiGenerator$private fun validateUniqueGraphQlDeclarations</ID>
+    <ID>CyclomaticComplexMethod:WebMvcApiGenerator.kt:WebMvcApiGenerator$private fun ApiToGenerateVo.generate</ID>
+    <ID>LongMethod:CrudServiceImplGenerator.kt:CrudServiceImplGenerator$private fun ApiToGenerateVo.generateCrudServiceImpl: FileSpec</ID>
+    <ID>LongMethod:GraphQlApiGenerator.kt:GraphQlApiGenerator$private fun GraphQlApiToGenerateVo.generate</ID>
+    <ID>LongMethod:GraphQlApiGenerator.kt:GraphQlApiGenerator$private fun validateUniqueGraphQlDeclarations</ID>
+    <ID>LongMethod:StaticOptionApiGeneratorSupport.kt:StaticOptionApiGeneratorSupport$fun generateStaticOptionController: FileSpec</ID>
+    <ID>LongMethod:WebMvcApiGenerator.kt:WebMvcApiGenerator$private fun ApiToGenerateVo.generate</ID>
     <ID>MagicNumber:GraphQlSchemaLiteral.kt:0x20</ID>
     <ID>MagicNumber:GraphQlSchemaLiteral.kt:16</ID>
     <ID>MagicNumber:GraphQlSchemaLiteral.kt:4</ID>
@@ -37,14 +37,14 @@
     <ID>MaxLineLength:GraphQlApiGenerator.kt:GraphQlApiGenerator$val missingNullKeyMessage = "Data provider ${providerType.simpleName} did not return value for field '$fieldName' and key 'null'"</ID>
     <ID>MaxLineLength:WebMvcApiGenerator.kt:WebMvcApiGenerator$.</ID>
     <ID>MaxLineLength:WebMvcApiGenerator.kt:WebMvcApiGenerator$PropertySpec.builder(serviceFunctionThreadLocalName, ThreadLocal::class.asTypeName().parameterizedBy(postProcessingParamType))</ID>
-    <ID>ReturnCount:GraphQlApiGenerator.kt:GraphQlApiGenerator$private fun List&lt;GraphQlArgumentToGenerateVo&gt;.toSchemaArguments(fieldIndent: String): String</ID>
+    <ID>ReturnCount:GraphQlApiGenerator.kt:GraphQlApiGenerator$private fun List&lt;GraphQlArgumentToGenerateVo&gt;.toSchemaArguments: String</ID>
     <ID>SpreadOperator:CrudServiceImplGenerator.kt:CrudServiceImplGenerator$(*function.requestTypeGenericArguments.toTypedArray())</ID>
     <ID>SpreadOperator:CrudServiceImplGenerator.kt:CrudServiceImplGenerator$(*function.responseTypeGenericArguments.toTypedArray())</ID>
     <ID>SpreadOperator:GraphQlApiGenerator.kt:GraphQlApiGenerator$( """return models.map·{ model -&gt; %T( $fieldAssignments ) }""", *sourceArgs.toTypedArray(), )</ID>
     <ID>SpreadOperator:WebMvcApiGenerator.kt:WebMvcApiGenerator$( "${resultDeclare}service.$serviceFunctionName(${paramsToCallServiceInterface.joinToString(",")})", *argsToCallServiceInterface.toTypedArray() )</ID>
     <ID>SpreadOperator:WebMvcApiGenerator.kt:WebMvcApiGenerator$(*func.requestTypeGenericArguments.toTypedArray())</ID>
     <ID>SpreadOperator:WebMvcApiGenerator.kt:WebMvcApiGenerator$(*func.responseTypeGenericArguments.toTypedArray())</ID>
-    <ID>ThrowsCount:GraphQlApiGenerator.kt:GraphQlApiGenerator$private fun validateUniqueGraphQlDeclarations()</ID>
+    <ID>ThrowsCount:GraphQlApiGenerator.kt:GraphQlApiGenerator$private fun validateUniqueGraphQlDeclarations</ID>
     <ID>TooManyFunctions:CrudServiceImplGenerator.kt:CrudServiceImplGenerator</ID>
     <ID>TooManyFunctions:GraphQlApiGenerator.kt:GraphQlApiGenerator</ID>
     <ID>UseRequireNotNull:CrudServiceImplGenerator.kt:CrudServiceImplGenerator$require(function.requestType != null) { "CRUD operation '${operation.functionName}' requires a request DTO." }</ID>

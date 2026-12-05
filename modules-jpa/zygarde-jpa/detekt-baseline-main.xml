@@ -11,7 +11,7 @@
     <ID>AbstractClassCanBeInterface:AutoLongIdEntity.kt:AutoLongIdEntity$AutoLongIdEntity</ID>
     <ID>AbstractClassCanBeInterface:SequenceIntIdEntity.kt:SequenceIntIdEntity$SequenceIntIdEntity</ID>
     <ID>AbstractClassCanBeInterface:SequenceLongIdEntity.kt:SequenceLongIdEntity$SequenceLongIdEntity</ID>
-    <ID>LongParameterList:EnhancedSearchImpl.kt:EnhancedSearchImpl$( val predicates: MutableList&lt;Predicate&gt;, val root: Root&lt;EntityType&gt;, val query: CriteriaQuery&lt;*&gt;, val cb: CriteriaBuilder, val orders: MutableList&lt;Order&gt; = mutableListOf(), val joinMap: MutableMap&lt;String, Join&lt;Any, Any&gt;&gt; = mutableMapOf(), val fetchMap: MutableMap&lt;String, Fetch&lt;Any, Any&gt;&gt; = mutableMapOf(), )</ID>
+    <ID>LongParameterList:EnhancedSearchImpl.kt:EnhancedSearchImpl</ID>
     <ID>MagicNumber:ConditionActionImpl.kt:ConditionActionImpl$500</ID>
     <ID>MaxLineLength:ComparableConditionActionImpl.kt:ComparableConditionActionImpl$override</ID>
     <ID>MaxLineLength:ConditionActionExtension.kt:infix</ID>
@@ -25,7 +25,7 @@
     <ID>MaxLineLength:StringConditionActionImpl.kt:StringConditionActionImpl$)</ID>
     <ID>MaxLineLength:StringConditionActionImpl.kt:StringConditionActionImpl$override</ID>
     <ID>MaxLineLength:TemporalStringConverter.kt:TemporalStringConverter$abstract</ID>
-    <ID>ReturnCount:ConditionActionImpl.kt:ConditionActionImpl$@Suppress("UNCHECKED_CAST") protected fun Root&lt;*&gt;.columnNameToPath(columnName: String): Path&lt;FieldType&gt;</ID>
+    <ID>ReturnCount:ConditionActionImpl.kt:ConditionActionImpl$@Suppress("UNCHECKED_CAST") protected fun Root&lt;*&gt;.columnNameToPath: Path&lt;FieldType&gt;</ID>
     <ID>SerialVersionUIDInSerializableClass:AutoIdEntity.kt:AutoIdEntity&lt;T : Serializable&gt; : Serializable</ID>
     <ID>SerialVersionUIDInSerializableClass:SequenceIdEntity.kt:SequenceIdEntity&lt;T : Serializable&gt; : Serializable</ID>
     <ID>SpreadOperator:ConditionActionImpl.kt:ConditionActionImpl$(*v.chunked(500).map { chunkedValues -&gt; path.`in`(chunkedValues) }.toTypedArray())</ID>

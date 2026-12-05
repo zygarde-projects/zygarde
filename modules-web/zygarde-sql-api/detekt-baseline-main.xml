@@ -10,8 +10,8 @@
     <ID>ComplexCondition:NamedParameterSql.kt:NamedParameterSql$!inSingleQuote &amp;&amp; !inDoubleQuote &amp;&amp; !inBacktickQuote &amp;&amp; !inBracketQuote &amp;&amp; char == ':' &amp;&amp; next?.isSqlIdentifierStart() == true</ID>
     <ID>ComplexCondition:NamedParameterSql.kt:NamedParameterSql$!inSingleQuote &amp;&amp; !inDoubleQuote &amp;&amp; !inBacktickQuote &amp;&amp; char == '['</ID>
     <ID>ComplexCondition:NamedParameterSql.kt:NamedParameterSql$!inSingleQuote &amp;&amp; !inDoubleQuote &amp;&amp; !inBracketQuote &amp;&amp; char == '`'</ID>
-    <ID>CyclomaticComplexMethod:NamedParameterSql.kt:NamedParameterSql$fun parse(sql: String): ParsedSql</ID>
-    <ID>LongMethod:NamedParameterSql.kt:NamedParameterSql$fun parse(sql: String): ParsedSql</ID>
+    <ID>CyclomaticComplexMethod:NamedParameterSql.kt:NamedParameterSql$fun parse: ParsedSql</ID>
+    <ID>LongMethod:NamedParameterSql.kt:NamedParameterSql$fun parse: ParsedSql</ID>
     <ID>LoopWithTooManyJumpStatements:NamedParameterSql.kt:NamedParameterSql$while</ID>
     <ID>MaxLineLength:NamedParameterSql.kt:NamedParameterSql$if</ID>
     <ID>UseCheckOrError:ZygardeSqlExecutor.kt:ZygardeSqlExecutor$throw IllegalStateException("SQL insert did not return generated key '$keyColumnName'")</ID>

@@ -143,13 +143,13 @@ A typical root `build.gradle.kts` defines shared configuration:
 ```kotlin
 plugins {
   id("org.jlleitschuh.gradle.ktlint") version "14.2.0"
-  id("org.springframework.boot") version "4.0.8"
+  id("org.springframework.boot") version "4.2.0"
   id("io.spring.dependency-management") version "1.1.7"
-  kotlin("jvm") version "2.2.20"
-  kotlin("plugin.spring") version "2.2.20" apply false
-  kotlin("plugin.jpa") version "2.2.20" apply false
-  kotlin("plugin.allopen") version "2.2.20" apply false
-  kotlin("kapt") version "2.2.20" apply false
+  kotlin("jvm") version "2.4.21"
+  kotlin("plugin.spring") version "2.4.21" apply false
+  kotlin("plugin.jpa") version "2.4.21" apply false
+  kotlin("plugin.allopen") version "2.4.21" apply false
+  kotlin("kapt") version "2.4.21" apply false
 }
 
 allprojects {
@@ -174,7 +174,7 @@ subprojects {
   apply(plugin = "io.spring.dependency-management")
 
   configure<JavaPluginExtension> {
-    toolchain.languageVersion.set(JavaLanguageVersion.of(24))
+    toolchain.languageVersion.set(JavaLanguageVersion.of(25))
   }
 
   dependencies {

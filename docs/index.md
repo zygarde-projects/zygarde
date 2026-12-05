@@ -259,9 +259,9 @@ dependencies {
 ```
 
 Works with:
-- ✅ Spring Boot 4.0
+- ✅ Spring Boot 4.2
 - ✅ Hibernate / JPA
-- ✅ Kotlin 2.2.20
+- ✅ Kotlin 2.4.21
 - ✅ Gradle & Maven
 - ✅ Multi-module projects
 

@@ -8,13 +8,13 @@ buildscript {
 
 plugins {
   id("org.jlleitschuh.gradle.ktlint") version "14.2.0"
-  id("dev.detekt") version "2.0.0-alpha.1"
-  id("org.springframework.boot") version "4.0.8"
+  id("dev.detekt") version "2.0.0-alpha.2"
+  id("org.springframework.boot") version "4.2.0"
   id("io.spring.dependency-management") version "1.1.7"
-  id("com.google.devtools.ksp") version "2.2.20-2.0.4" apply false
-  kotlin("jvm") version "2.2.20"
-  kotlin("plugin.spring") version "2.2.20"
-  kotlin("kapt") version "2.2.20"
+  id("com.google.devtools.ksp") version "2.3.14" apply false
+  kotlin("jvm") version "2.4.21"
+  kotlin("plugin.spring") version "2.4.21"
+  kotlin("kapt") version "2.4.21"
   `maven-publish`
   signing
   jacoco
@@ -44,6 +44,8 @@ allprojects {
     configure<org.jlleitschuh.gradle.ktlint.KtlintExtension> {
       version.set("1.8.0")
     }
+    // ktlint uses compiler internals from the Kotlin version it was built against.
+    dependencies.add("ktlint", "org.jetbrains.kotlin:kotlin-compiler-embeddable:2.2.21")
   }
 
   repositories {
@@ -59,6 +61,11 @@ subprojects {
     apply(plugin = "org.gradle.maven-publish")
     apply(plugin = "org.gradle.signing")
     apply(plugin = "dev.detekt")
+    dependencies {
+      // The application BOM manages a newer compiler than detekt's analysis engine supports.
+      add("detekt", "dev.detekt:detekt-cli:${detekt.toolVersion.get()}")
+      add("detekt", "org.jetbrains.kotlin:kotlin-compiler:2.3.0")
+    }
 
     publishing {
       repositories {
@@ -127,21 +134,21 @@ subprojects {
 
   configure<io.spring.gradle.dependencymanagement.dsl.DependencyManagementExtension> {
     imports {
-      mavenBom("org.springframework.cloud:spring-cloud-dependencies:2025.1.3")
+      mavenBom("org.springframework.cloud:spring-cloud-dependencies:2026.0.0")
     }
   }
 
   configure<JavaPluginExtension> {
     toolchain {
-      languageVersion.set(JavaLanguageVersion.of(24))
+      languageVersion.set(JavaLanguageVersion.of(25))
     }
-    sourceCompatibility = JavaVersion.VERSION_24
-    targetCompatibility = JavaVersion.VERSION_24
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
   }
 
   tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile> {
     compilerOptions {
-      jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_24)
+      jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_25)
     }
   }
 

@@ -4,9 +4,9 @@ This guide shows you how to add Zygarde to an existing Kotlin/Spring Boot projec
 
 ## Prerequisites
 
-- Spring Boot 4.0 project with Kotlin 2.2.20
-- Gradle 8.14.4 with Kotlin DSL
-- JDK 24 installed or available through a Gradle toolchain resolver
+- Spring Boot 4.2 project with Kotlin 2.4.21
+- Gradle 9.2.1 with Kotlin DSL
+- JDK 25 installed or available through a Gradle toolchain resolver
 
 ## Add Zygarde Dependencies
 
@@ -17,7 +17,7 @@ The minimum setup requires only two dependencies:
 ```kotlin
 // build.gradle.kts
 plugins {
-  kotlin("kapt") version "2.2.20"  // Required for code generation
+  kotlin("kapt") version "2.4.21"  // Required for code generation
   // ... your existing plugins
 }
 

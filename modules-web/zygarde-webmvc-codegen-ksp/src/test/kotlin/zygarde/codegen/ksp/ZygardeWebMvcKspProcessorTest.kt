@@ -21,7 +21,7 @@ class ZygardeApiKspProcessorTest {
         ClassPathResource("codegen/TestApiSpec.kt").file
       ).map { SourceFile.kotlin(it.name, it.readText()) }
       useKsp2()
-      jvmTarget = "24"
+      jvmTarget = "25"
       symbolProcessorProviders = mutableListOf(ZygardeApiKspProcessorProvider())
       inheritClassPath = true
       messageOutputStream = System.out
@@ -57,7 +57,7 @@ class ZygardeStaticOptionApiKspProcessorTest {
         ClassPathResource("codegen/TestStatus.kt").file
       ).map { SourceFile.kotlin(it.name, it.readText()) }
       useKsp2()
-      jvmTarget = "24"
+      jvmTarget = "25"
       symbolProcessorProviders = mutableListOf(ZygardeStaticOptionApiKspProcessorProvider())
       inheritClassPath = true
       messageOutputStream = System.out
