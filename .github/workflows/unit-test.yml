@@ -25,6 +25,8 @@ jobs:
       - name: run test
         run: |
           ./gradlew ktlintCheck
+          ./gradlew detektMain
+          ./gradlew checkRepoDocs
           ./gradlew test
         env:
           CI: true

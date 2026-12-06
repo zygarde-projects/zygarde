@@ -145,7 +145,7 @@ Check out the sample applications:
 ./gradlew test
 
 # Run sample application
-./gradlew :samples:todo-legacy:bootRun
+./gradlew :todo-legacy:bootRun
 ```
 
 ## Contributing
@@ -173,7 +173,7 @@ See [Development Guide](https://zygarde-projects.github.io/zygarde/development/c
 
 ## License
 
-This project is licensed under the Apache License 2.0 - see the [LICENSE](LICENSE) file for details.
+This project is licensed under the Apache License 2.0.
 
 ## Links
 

@@ -17,6 +17,8 @@ tasks.getByName("bootDistTar").enabled = false
 tasks.getByName("bootDistZip").enabled = false
 tasks.getByName("bootStartScripts").enabled = false
 
+tasks.getByName("run").dependsOn(":todo-codegen-dsl-models:run")
+
 configure<JavaApplication> {
   val graphqlServiceInterfaceDir = project(":todo-dsl-generated-graphql-service-interface").file("src/main/kotlin").absolutePath
   val graphqlSchemaDir = project(":todo-dsl-generated-graphql-schema").file("src/main/resources/graphql").absolutePath

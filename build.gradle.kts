@@ -229,9 +229,42 @@ subprojects {
     }
 
     tasks.detekt {
-      detekt {
-        source = files("src/*/kotlin")
+      setSource(files())
+      dependsOn("detektMain")
+    }
+
+    tasks.named("check") {
+      dependsOn("detektMain")
+    }
+
+    val checkModulePackages = tasks.register("checkModulePackages") {
+      group = LifecycleBasePlugin.VERIFICATION_GROUP
+      description = "Verifies that all main Kotlin sources in publishable modules use the zygarde.* package namespace"
+      val mainSrcDir = file("src/main/kotlin")
+      doLast {
+        if (!mainSrcDir.exists()) return@doLast
+        val violations = mainSrcDir.walkTopDown()
+          .filter { it.isFile && it.extension == "kt" }
+          .mapNotNull { ktFile ->
+            val pkgLine = ktFile.useLines { lines ->
+              lines.map { it.trim() }.firstOrNull { it.startsWith("package ") }
+            }
+            val pkg = pkgLine?.removePrefix("package ")?.trim()?.removeSuffix(";")
+            if (pkg == null || (pkg != "zygarde" && !pkg.startsWith("zygarde."))) {
+              "${ktFile.relativeTo(rootDir)}: expected package zygarde.* but found '${pkg ?: "<default>"}'"
+            } else {
+              null
+            }
+          }
+          .toList()
+        if (violations.isNotEmpty()) {
+          throw GradleException("Package namespace violations in ${project.path}:\n" + violations.joinToString("\n"))
+        }
       }
+    }
+
+    tasks.named("check") {
+      dependsOn(checkModulePackages)
     }
 
     publishing {
@@ -346,4 +379,182 @@ tasks.getByName("jar").enabled = false
 task("collectJacocoSourcePath", Exec::class) {
   val paths = subProjectsForJacoco.flatMap { it.sourceSets.getByName("main").allJava.srcDirs }.joinToString(" ")
   commandLine = listOf("echo", paths)
+}
+
+val checkRepoDocs = tasks.register("checkRepoDocs") {
+  group = LifecycleBasePlugin.VERIFICATION_GROUP
+  description = "Verifies local markdown links, mkdocs nav targets, and sample Gradle project paths"
+  doLast {
+    val errors = mutableListOf<String>()
+    val mkdocsFile = file("mkdocs.yml")
+    if (mkdocsFile.exists()) {
+      val navMdRegex = Regex("""^\s*-\s+(?:[^:]+:\s*)?([^\s#]+\.md)\s*$""")
+      mkdocsFile.readLines().forEachIndexed { idx, line ->
+        val match = navMdRegex.find(line) ?: return@forEachIndexed
+        val target = match.groupValues[1]
+        if (!file("docs/$target").exists()) {
+          errors += "mkdocs.yml:${idx + 1}: missing nav target docs/$target"
+        }
+      }
+    }
+
+    val docFiles = buildList {
+      listOf("README.md", "AGENTS.md", "CLAUDE.md", ".github/copilot-instructions.md")
+        .map { file(it) }
+        .filter { it.exists() }
+        .forEach { add(it) }
+      listOf(".agents", "doc").map { file(it) }.filter { it.exists() }.forEach { dir ->
+        dir.walkTopDown().filter { it.isFile && it.extension == "md" }.forEach { add(it) }
+      }
+      file("samples").takeIf { it.exists() }?.walkTopDown()
+        ?.filter { it.isFile && it.name == "README.md" }
+        ?.forEach { add(it) }
+    }
+
+    val linkRegex = Regex("""!?\[[^\]]*]\(([^)]+)\)""")
+    val brokenSamplePathRegex = Regex(""":samples:todo-""")
+    docFiles.forEach { mdFile ->
+      var inCodeBlock = false
+      mdFile.readLines().forEachIndexed { idx, line ->
+        val trimmed = line.trimStart()
+        if (trimmed.startsWith("```") || trimmed.startsWith("~~~")) {
+          inCodeBlock = !inCodeBlock
+        }
+        if (brokenSamplePathRegex.containsMatchIn(line)) {
+          errors += "${mdFile.relativeTo(rootDir)}:${idx + 1}: invalid Gradle sample path ':samples:todo-*' (samples are included at root)"
+        }
+        if (!inCodeBlock) {
+          linkRegex.findAll(line).forEach { match ->
+            val rawTarget = match.groupValues[1].trim().substringBefore(" ")
+            if (
+              rawTarget.isEmpty() ||
+              rawTarget.startsWith("#") ||
+              rawTarget.startsWith("http://") ||
+              rawTarget.startsWith("https://") ||
+              rawTarget.startsWith("mailto:")
+            ) {
+              return@forEach
+            }
+            val pathOnly = rawTarget.substringBefore("#")
+            if (pathOnly.isNotEmpty()) {
+              val resolved = File(mdFile.parentFile, pathOnly).normalize()
+              if (!resolved.exists()) {
+                errors += "${mdFile.relativeTo(rootDir)}:${idx + 1}: broken relative link '$rawTarget'"
+              }
+            }
+          }
+        }
+      }
+    }
+
+    if (errors.isNotEmpty()) {
+      throw GradleException("Repository documentation check failed:\n" + errors.joinToString("\n"))
+    }
+  }
+}
+
+tasks.named("check") {
+  dependsOn(checkRepoDocs)
+}
+
+if (findProject(":todo-codegen-dsl-models") != null) {
+  val dslCodegenProjectNames = listOf(
+    ":todo-codegen-dsl-models",
+    ":todo-codegen-dsl-apis",
+    ":todo-codegen-dsl-graphql",
+    ":todo-codegen-dsl-sql-api",
+  )
+
+  tasks.register("regenerateDslSamples") {
+    group = "codegen"
+    description = "Regenerates all tracked DSL sample modules in dependency order"
+    dependsOn(dslCodegenProjectNames.map { "$it:run" })
+  }
+
+  val verifyDslRoot = layout.buildDirectory.dir("verify-dsl-samples")
+  val trackedToGeneratedPairs = mutableListOf<Pair<File, File>>()
+  val verifyTasks = dslCodegenProjectNames.map { projPath ->
+    val suffix = projPath.removePrefix(":todo-codegen-dsl-").replaceFirstChar { it.uppercase() }
+    tasks.register<JavaExec>("verifyDslSamples$suffix") {
+      group = LifecycleBasePlugin.VERIFICATION_GROUP
+      description = "Runs $projPath into a temp directory to verify tracked generated samples"
+      val targetProj = project(projPath)
+      val appExt = targetProj.extensions.getByType(JavaApplication::class.java)
+      val mainSourceSet = targetProj.extensions.getByType(SourceSetContainer::class.java).getByName("main")
+      dependsOn("$projPath:classes")
+      if (projPath == ":todo-codegen-dsl-models") {
+        dependsOn(":todo-src-core:kaptKotlin")
+      }
+      classpath = mainSourceSet.runtimeClasspath
+      mainClass.set(appExt.mainClass)
+      val rewrittenArgs = appExt.applicationDefaultJvmArgs.map { arg ->
+        if (arg.startsWith("-D") && arg.contains(".write-to=")) {
+          val prop = arg.substringBefore("=")
+          val trackedDir = File(arg.substringAfter("="))
+          val rel = trackedDir.relativeTo(rootDir).path
+          val genDir = verifyDslRoot.get().file(rel).asFile
+          trackedToGeneratedPairs += trackedDir to genDir
+          "$prop=${genDir.absolutePath}"
+        } else {
+          arg
+        }
+      }
+      jvmArgs(rewrittenArgs)
+      doFirst {
+        rewrittenArgs
+          .filter { it.startsWith("-D") && it.contains(".write-to=") }
+          .map { File(it.substringAfter("=")) }
+          .forEach { dir ->
+            dir.deleteRecursively()
+            dir.mkdirs()
+          }
+      }
+    }
+  }
+
+  val checkGeneratedDslSamples = tasks.register("checkGeneratedDslSamples") {
+    group = LifecycleBasePlugin.VERIFICATION_GROUP
+    description = "Fails if tracked samples/todo-multimodule-dsl/todo-dsl-generated-* differs from DSL generator output"
+    dependsOn(verifyTasks)
+    doLast {
+      check(trackedToGeneratedPairs.isNotEmpty()) {
+        "No DSL codegen write-to directories were discovered for verification."
+      }
+      val mismatches = mutableListOf<String>()
+      trackedToGeneratedPairs.forEach { (trackedDir, genDir) ->
+        fun collectFiles(base: File): Map<String, ByteArray> {
+          if (!base.exists()) return emptyMap()
+          return base.walkTopDown()
+            .filter { it.isFile }
+            .associate { it.relativeTo(base).path to it.readBytes() }
+        }
+
+        val trackedFiles = collectFiles(trackedDir)
+        val genFiles = collectFiles(genDir)
+        val relBase = trackedDir.relativeTo(rootDir).path
+        (genFiles.keys - trackedFiles.keys).sorted().forEach { path ->
+          mismatches += "MISSING tracked file: $relBase/$path"
+        }
+        (trackedFiles.keys - genFiles.keys).sorted().forEach { path ->
+          mismatches += "EXTRA/STALE tracked file: $relBase/$path"
+        }
+        (trackedFiles.keys intersect genFiles.keys).sorted().forEach { path ->
+          if (!trackedFiles.getValue(path).contentEquals(genFiles.getValue(path))) {
+            mismatches += "MODIFIED tracked file: $relBase/$path"
+          }
+        }
+      }
+      if (mismatches.isNotEmpty()) {
+        throw GradleException(
+          "Tracked DSL generated samples are out of sync with generator/DSL sources.\n" +
+            "Do not hand-edit samples/todo-multimodule-dsl/todo-dsl-generated-*; run `./gradlew regenerateDslSamples`.\n" +
+            mismatches.joinToString("\n")
+        )
+      }
+    }
+  }
+
+  tasks.named("check") {
+    dependsOn(checkGeneratedDslSamples)
+  }
 }

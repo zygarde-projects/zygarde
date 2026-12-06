@@ -13,7 +13,7 @@ import zygarde.test.dao.TestBookDao
 import zygarde.test.entity.Author
 import zygarde.test.entity.AuthorGroup
 import zygarde.test.entity.Book
-import java.util.*
+import java.util.Objects
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.NONE, classes = [ZygardeJpaTestApplication::class])
 @ActiveProfiles("test")

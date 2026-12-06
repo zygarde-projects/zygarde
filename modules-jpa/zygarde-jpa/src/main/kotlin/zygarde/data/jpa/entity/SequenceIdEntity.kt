@@ -5,7 +5,7 @@ import org.hibernate.annotations.GenericGenerator
 import org.hibernate.annotations.Parameter
 import org.hibernate.id.enhanced.SequenceStyleGenerator
 import java.io.Serializable
-import java.util.*
+import java.util.Objects
 import jakarta.persistence.GeneratedValue
 import jakarta.persistence.GenerationType
 import jakarta.persistence.Id

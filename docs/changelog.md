@@ -22,7 +22,6 @@ and the Zygarde 4.x series targets Spring Boot 4.x. Check the Java requirement f
 - Upgraded the framework, code generators, and samples to Spring Boot 4.0.8, Spring Cloud 2025.1.3, Kotlin 2.2.20, and Java 24.
 - Migrated JSON support to Jackson 3 and updated Spring Data JPA, Web MVC, GraphQL, and test integrations for Boot 4.
 - Updated KAPT and KSP compile testing, regenerated DSL sample output, and added detekt 2 baselines.
-- See `doc/spring-boot-4-upgrade.md` for compatibility and verification details.
 
 ### Fixed
 - Model mapping, GraphQL projection, and sortable-field DSLs no longer fail with `KotlinReflectionInternalError` when a

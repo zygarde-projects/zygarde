@@ -16,6 +16,7 @@ dependencies {
   testImplementation("dev.zacsweers.kctfork:ksp:0.15.0")
   testImplementation("org.jetbrains.kotlin:kotlin-compiler-embeddable")
   testImplementation("org.springframework.boot:spring-boot-starter-test")
+  testImplementation(project(":zygarde-jpa-codegen"))
   testImplementation(project(":zygarde-jpa-envers"))
 }
 

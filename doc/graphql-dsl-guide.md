@@ -2,8 +2,7 @@
 
 這份說明整理了 `zygarde-graphql-codegen-dsl` 模組中 `GraphQlDslCodegen` 的使用方式，適合需要從一份 DSL 宣告同時產生 GraphQL `@Controller`、Service interface 與 `.graphqls` SDL 檔的場景。
 
-> 對應分支:`v3`(已遷移至 Spring Boot 3,可直接使用官方 `spring-boot-starter-graphql`)。
-> GraphQL 整體可行性與路線圖請見 `doc/graphql-support-investigation.md`,本文聚焦在「目前已可用的 DSL」實際怎麼寫。
+> 適用 `v3` / `v4`（搭配官方 `spring-boot-starter-graphql`）。本文聚焦在「目前已可用的 DSL」實際怎麼寫。
 
 ## 這個功能解決什麼問題
 
@@ -583,7 +582,7 @@ DSL 目前涵蓋 query / mutation / subscription、參數、型別定義(`type` 
 - **`interface` 型別與 union / interface 的 `TypeResolver`** — DSL 可宣告 `union`,但 GraphQL `interface` 尚未支援;且兩者實際的型別解析都需自行以 `RuntimeWiringConfigurer` 註冊。
 - **一般巢狀 field resolver / `@SchemaMapping` / `@BatchMapping`** — `lazyProviders` 可為 model-mapping provider field 產生 provider-backed `@BatchMapping`;一般 `ref` / `refCollection` relation、`@SchemaMapping`,以及 GraphQL Java `DataLoaderRegistry` 仍須手寫(可參考 `samples/todo-multimodule-dsl` 內手寫的 `BookGraphQlController`)。
 - **subscription 回傳型別** — 產生器只輸出宣告的回傳型別。要串真正的 Spring GraphQL subscription,呼叫端需自行選用 reactive publisher 型別(例如以 `TypeName` 多載傳入 `Flux<T>`)。
-- **自訂 scalar coercing、錯誤處理、認證注入、分頁形狀** — 仍屬手寫 / 後續設計範圍,詳見 `doc/graphql-support-investigation.md`。
+- **自訂 scalar coercing、錯誤處理、認證注入、分頁形狀** — 仍屬手寫範圍。
 - **由 model-mapping metadata 自動產生 SDL `type` / `input`** — 已由 `typeFrom` / `inputFrom` 支援(見上節)。尚未支援的:`interface` 推導、operation 回傳型別自動推導、推導時的欄位改名 / 補欄位(這些情況請改用手動 `type { }` / `input { }`)。
 
 ## 相關檔案索引

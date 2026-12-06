@@ -2,8 +2,6 @@
 
 這份說明整理了 `@ScopeMarker`、`@ScopeOp`、`@NullEquivalent`、`ScopeFilter` 與 codegen 生成 scoped DAO API 的使用方式，適合提供給下游專案或團隊成員快速上手。
 
-> 本文對應目前主幹 (`v2`) 的實作；舊版 `scoped-queries-slack-guide.md` 描述的 fluent `dao.xxxScoped(scope)` 設計已被棄用，請以本文為準。
-
 ## 這個功能解決什麼問題
 
 當某些 Entity 必須帶特定 scope 才能查詢時，例如：
